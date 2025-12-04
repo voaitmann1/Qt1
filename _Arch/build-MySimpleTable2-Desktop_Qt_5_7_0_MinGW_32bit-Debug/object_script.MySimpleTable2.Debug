@@ -1,0 +1,17 @@
+INPUT(
+./debug\main.o
+./debug\datacellrow.o
+./debug\array2dtemplatevectorbased.o
+./debug\array1dtemplatevectorbased.o
+./debug\tablecoordsclasses.o
+./debug\array2ssize.o
+./debug\datacell.o
+./debug\tableinfo.o
+./debug\mylib.o
+./debug\numberparse.o
+./debug\table.o
+./debug\datacellrowspecforlib.o
+./debug\datacellrowlib.o
+./debug\probetemplat.o
+./debug\tabledbclasses.o
+);

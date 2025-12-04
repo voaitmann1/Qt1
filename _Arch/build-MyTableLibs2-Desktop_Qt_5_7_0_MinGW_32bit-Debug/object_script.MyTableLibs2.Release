@@ -1,0 +1,15 @@
+INPUT(
+./release\main.o
+./release\datacell.o
+./release\mylib.o
+./release\array1dlib.o
+./release\array2dsize.o
+./release\array2dlib.o
+./release\datacellrow.o
+./release\table_simple.o
+./release\table_vectorbased.o
+./release\tableconfig.o
+./release\tests.o
+./release\mymathlib.o
+./release\kynemparam.o
+);

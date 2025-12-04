@@ -1,0 +1,13 @@
+INPUT(
+./release\main.o
+./release\tests.o
+./release\mylib.o
+./release\myarraylib.o
+./release\ttable.o
+./release\kynemparam.o
+./release\mymathlib.o
+./release\array2dsizes.o
+./release\myarraylib1.o
+./release\matrices.o
+./release\matrices1.o
+);

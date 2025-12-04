@@ -1,0 +1,17 @@
+INPUT(
+./release\main.o
+./release\datacellrow.o
+./release\array2dtemplatevectorbased.o
+./release\array1dtemplatevectorbased.o
+./release\tablecoordsclasses.o
+./release\array2ssize.o
+./release\datacell.o
+./release\tableinfo.o
+./release\mylib.o
+./release\numberparse.o
+./release\table.o
+./release\datacellrowspecforlib.o
+./release\datacellrowlib.o
+./release\probetemplat.o
+./release\tabledbclasses.o
+);

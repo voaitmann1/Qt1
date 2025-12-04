@@ -1,0 +1,5 @@
+
+#gsl:
+INCLUDEPATH += C:/Qt/gsl_2_1/include
+LIBS += -static -LC:/Qt/gsl_2_1/lib -lgsl -lgslcblas -lm \
+        -lopengl32 -lglu32

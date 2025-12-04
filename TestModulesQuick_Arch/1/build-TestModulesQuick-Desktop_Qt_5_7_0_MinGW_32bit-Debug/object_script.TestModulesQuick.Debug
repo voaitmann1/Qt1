@@ -1,0 +1,13 @@
+INPUT(
+./debug\main.o
+./debug\tests.o
+./debug\mylib.o
+./debug\myarraylib.o
+./debug\ttable.o
+./debug\kynemparam.o
+./debug\mymathlib.o
+./debug\array2dsizes.o
+./debug\myarraylib1.o
+./debug\matrices.o
+./debug\matrices1.o
+);

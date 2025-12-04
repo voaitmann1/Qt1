@@ -1,0 +1,15 @@
+INPUT(
+./debug\main.o
+./debug\datacell.o
+./debug\mylib.o
+./debug\array1dlib.o
+./debug\array2dsize.o
+./debug\array2dlib.o
+./debug\datacellrow.o
+./debug\table_simple.o
+./debug\table_vectorbased.o
+./debug\tableconfig.o
+./debug\tests.o
+./debug\mymathlib.o
+./debug\kynemparam.o
+);
