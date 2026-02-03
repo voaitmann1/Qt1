@@ -135,11 +135,13 @@ int Array2DSize_Prototype::GetQElements() const{
             this->ExtRowLength=obj->GetRowLength();
             this->QExtRows=obj->GetQExtRows();
         }else{
-            //NOp;
+            //NOp;//or better:
+            this->ExtRowLength=obj->GetRowLengthMax();
+            this->QExtRows=obj->GetQExtRows();
         }
     }
     //
-    void  Array2DSize_Rectangular::Set(int* extRowsLengthes, int QExtRows){
+    void Array2DSize_Rectangular::Set(int* extRowsLengthes, int QExtRows){
         int mn, mx, curL;
         if(QExtRows>-1){
             this->QExtRows=QExtRows;
@@ -232,12 +234,45 @@ int Array2DSize_Prototype::GetQElements() const{
 
     //
     void Array2DSize_Rectangular::AddExtRow(int L, int ifRectangularAndNotEqual_Default0ByOld1ByNew2ByMax3ByMin4){//
+        //SIMPLE: Lmin==Lmax
         if(L==0 || L==this->ExtRowLength){
             this->QExtRows+=1;
         }else{
             switch(ifRectangularAndNotEqual_Default0ByOld1ByNew2ByMax3ByMin4){
                 case 0:
-                    //NOp;
+                    //NOp; Default means ignore
+                break;
+                case 1:
+                    this->QExtRows+=1;//
+                break;
+                case 2:
+                    this->QExtRows+=1;
+                    this->ExtRowLength=L;
+                break;
+                case 3:
+                    this->QExtRows+=1;
+                    if(L>this->ExtRowLength){
+                        this->ExtRowLength=L;
+                    }
+                break;
+                case 4:
+                    this->QExtRows+=1;
+                    if(L<this->ExtRowLength){
+                        this->ExtRowLength=L;
+                    }
+                break;
+            }
+        }
+    }
+
+    void Array2DSize_Rectangular::AddExtRow(int L, int ifRectangularAndNotEqual_Default0ByOld1ByNew2ByMax3ByMin4){//
+        //SIMPLE: Lmin==Lmax
+        if(L==0 || L==this->ExtRowLength){
+            this->QExtRows+=1;
+        }else{
+            switch(ifRectangularAndNotEqual_Default0ByOld1ByNew2ByMax3ByMin4){
+                case 0:
+                    //NOp; Default means ignore
                 break;
                 case 1:
                     this->QExtRows+=1;//
@@ -284,9 +319,128 @@ int Array2DSize_Prototype::GetQElements() const{
         }
     }
     //
-    void Array2DSize_Rectangular::AddIneRow(int L, int IfNotSameQER_ByOld1ByNew2ByMax3ByMin4){}
-    void Array2DSize_Rectangular::InsIneRow(int N, int L, int IfNotSameQER_ByOld1ByNew2ByMax3ByMin4){}
-    void Array2DSize_Rectangular::DelIneRow(int N){}
+    Coords2DInt Array2DSize_Rectangular::AddIneRow_Coords(int ElementN,          int L, int IfNotSameQER_ByOld1ByNew2ByMax3ByMin4){
+        Coords2DInt coords;
+        Array2DSize_Rectangular SizeNew;
+        SizeNew.Assign(this);
+        int  QER=this->GetQExtRows(),  minQ = L <= QER ? L : QER,  maxQ = L >= QER ? L : QER;
+        SizeNew.AddExtRow(L, IfNotSameQER_ByOld1ByNew2ByMax3ByMin4);
+        if(L==0 || L==this->ExtRowLength){
+             //this->QExtRows+=1;
+             coords.set(ElementN, this->QExtRows+1);
+        }else{
+            switch(IfNotSameQER_ByOld1ByNew2ByMax3ByMin4){
+                case 0:
+                    //NOp; Default means ignore
+                break;
+                case 1://old
+                    //this->QExtRows+=1;
+                    if(ElementN>=1 && ElementN<=QER){
+                        coords.set(ElementN, this->QExtRows+1);
+                    }
+                break;
+                case 2://new
+                    //this->QExtRows+=1;
+                    //this->ExtRowLength=L;
+                    if(ElementN>=1 && ElementN<=L){
+                        coords.set(ElementN, this->QExtRows+1);//
+                    }
+                break;
+                case 3://max
+                    //this->QExtRows+=1;
+                    //if(L>this->ExtRowLength){
+                    //    this->ExtRowLength=L;
+                    //}
+                    if(ElementN>=1 && ElementN<=maxQ){
+                        coords.set(ElementN, this->QExtRows+1);//
+                    }
+                break;
+                case 4:
+                    //this->QExtRows+=1;
+                    //if(L<this->ExtRowLength){
+                    //    this->ExtRowLength=L;
+                    //}
+                    if(ElementN>=1 && ElementN<=minQ){
+                        coords.set(ElementN, this->QExtRows+1);//
+                    }
+                break;
+            }
+        }
+        return coords;
+    }
+
+    //
+    void Array2DSize_Rectangular::AddIneRow(int L, int IfNotSameQER_ByOld1ByNew2ByMax3ByMin4){
+        this->ExtRowLength+=1;
+        if(L>this->QExtRows && (IfNotSameQER_ByOld1ByNew2ByMax3ByMin4==2 || IfNotSameQER_ByOld1ByNew2ByMax3ByMin4==3) ){
+            this->QExtRows=L;
+        }else if(L<this->QExtRows && (IfNotSameQER_ByOld1ByNew2ByMax3ByMin4==2 || IfNotSameQER_ByOld1ByNew2ByMax3ByMin4==4) ){
+            this->QExtRows=L;
+        }
+    }
+    void Array2DSize_Rectangular::InsIneRow(   int N, int L, int IfNotSameQER_ByOld1ByNew2ByMax3ByMin4){
+        if(N<0){
+            N+=(this->ExtRowLength+1);
+        }
+        this->AddIneRow(L, IfNotSameQER_ByOld1ByNew2ByMax3ByMin4);
+    }
+    void Array2DSize_Rectangular::DelIneRow(int N){
+        if(N<0){
+            N+=(this->ExtRowLength+1);
+        }
+        if(N>=1 && N<=this->ExtRowLength){
+           this->ExtRowLength--;
+        }
+    }
+
+    Coords2DInt Array2DSize_Rectangular::InsIneRow_Coords(int ElementN, int N, int L, int IfNotSameQER_ByOld1ByNew2ByMax3ByMin4){
+        Coords2DInt coords;
+        Array2DSize_Rectangular SizeNew;
+        SizeNew.Assign(this);
+        int  QER=this->GetQExtRows(), minQ = L <= QER ? L : QER, maxQ = L >= QER ? L : QER;
+        SizeNew.AddExtRow(L, IfNotSameQER_ByOld1ByNew2ByMax3ByMin4);
+        if(L==0 || L==this->ExtRowLength){
+            this->QExtRows+=1;
+        }else{
+            switch(IfNotSameQER_ByOld1ByNew2ByMax3ByMin4){
+                case 0:
+                    //NOp; Default means ignore
+                break;
+                case 1://old
+                    //this->QExtRows+=1;
+                    if(ElementN>=1 && ElementN<=QER){
+                        coords.set(ElementN, this->QExtRows+1);
+                    }
+                break;
+                case 2://new
+                    //this->QExtRows+=1;
+                    //this->ExtRowLength=L;
+                    if(ElementN>=1 && ElementN<=L){
+                        coords.set(ElementN, this->QExtRows+1);//
+                    }
+                break;
+                case 3://max
+                    //this->QExtRows+=1;
+                    //if(L>this->ExtRowLength){
+                    //    this->ExtRowLength=L;
+                    //}
+                    if(ElementN>=1 && ElementN<=maxQ){
+                        coords.set(ElementN, this->QExtRows+1);//
+                    }
+                break;
+                case 4:
+                    //this->QExtRows+=1;
+                    //if(L<this->ExtRowLength){
+                    //    this->ExtRowLength=L;
+                    //}
+                    if(ElementN>=1 && ElementN<=minQ){
+                        coords.set(ElementN, this->QExtRows+1);//
+                    }
+                break;
+            }
+        }
+        return coords;
+    }
     //
     //void Array2DSize_Rectangular::AddIneRow(int EachExtRowIfVariaLen_Ignore0_AddToEach1_StretchToMax2, int L, int IfNotSameQER_ByOld1ByNew2ByMax3ByMin4){
     //    //
@@ -363,6 +517,18 @@ int Array2DSize_Prototype::GetQElements() const{
         this->QExtRows=this->ExtRowLength;
         this->ExtRowLength=buf;
     }
+
+    Coords2DInt Array2DSize_Rectangular::Transpose_Coords(const Coords2DInt&element){
+        Coords2DInt elementNew;
+        //int buf=this->QExtRows;
+        //this->QExtRows=this->ExtRowLength;
+        //this->ExtRowLength=buf;
+        int ERN_given=element.GetX1(), IRN_given=element.GetX2();
+        if(this->IsForTranspose() && ERN_given >= 1 && ERN_given <=this->ExtRowLength && IRN_given >= 1 && IRN_given <=this->QExtRows){
+            elementNew.set(IRN_given, ERN_given);
+        }
+        return elementNew;
+    }
     int Array2DSize_Rectangular::GetLengthOfIneRowN_FromFirstNoEmptyPoss(int N) const{
         return this->ExtRowLength;
     }
@@ -402,11 +568,6 @@ int Array2DSize_Prototype::GetQElements() const{
     //
     void Array2DSize_Rectangular::SubArray(const TDataShiftParams&DataShift, int Ldflt){
         TDataShiftResults Ns=DataShift.Calc(this->QExtRows);
-        //if(Ns.PreN2>0){
-        //    for(int i=1; i<=Ns.PreN2; i++){
-        //
-        //    }
-        //}
         this->QExtRows=Ns.Lcalc;//for this type S'satq
     }
 
@@ -536,7 +697,7 @@ int Array2DSize_Prototype::GetQElements() const{
                 Ns.push_back(i);
             }
         }
-       return Ns;
+        return Ns;
     }
     std::vector<int> Array2DSize_VariaLength::GetMaxLengthRowNs() const {
         std::vector<int>Ns;
@@ -547,7 +708,7 @@ int Array2DSize_Prototype::GetQElements() const{
                 Ns.push_back(i);
             }
         }
-       return Ns;
+        return Ns;
     }
     //int Array2DSize_VariaLength::GetQElements() const{
     //    int count=0;
@@ -739,7 +900,9 @@ int Array2DSize_Prototype::GetQElements() const{
     //        }
     //    }
     //}
-    void Array2DSize_VariaLength::AddIneRow(int L, int IfNotSameQER_Default0ByOld1ByNew2ByMax3ByMin4){}
+    void Array2DSize_VariaLength::AddIneRow(int L, int IfNotSameQER_Default0ByOld1ByNew2ByMax3ByMin4){
+
+    }
     void Array2DSize_VariaLength::InsIneRow(int N, int L, int IfNotSameQER_Default0ByOld1ByNew2ByMax3ByMin4){}
     void Array2DSize_VariaLength::DelIneRow(int N){}
     //
@@ -815,14 +978,15 @@ int Array2DSize_Prototype::GetQElements() const{
 //class Array2DSize_Shell{
 //    Array2DSize_Prototype*data{}
 //public:
+     //Array2DSize_Shell::Array2DSize_Shell(){//undef'd ref to vtable for Array2DSize_Shell
+     //    this->data = new Array2DSize_Rectangular(0, 0);
+     //}
+
     Array2DSize_Shell::Array2DSize_Shell(int QExtRows, int ExtRowLength, bool isRectangular){
         //std::vector<int>Ls;
         if(isRectangular){
             this->data = new Array2DSize_Rectangular(QExtRows, ExtRowLength);
         }else{
-            //for(int i=1; i<=QExtRows; i++){
-            //    Ls.push_back(ExtRowLength);
-            //}
             this->data = new Array2DSize_VariaLength(QExtRows, ExtRowLength);
         }
     }
@@ -1194,24 +1358,24 @@ template<typename T> Array2DSize_Shell GetSizeOfVector2D(std::vector<std::vector
         this->y=y;
         //this->z=z;
     }
-    int Coords2DInt::GetSize(){
+    int Coords2DInt::GetSize() const{
         return 2;
     }
 
-    int Coords2DInt::GetX1(){
+    int Coords2DInt::GetX1() const{
         return this->x;
     }
 
-    int Coords2DInt::GetX2(){
+    int Coords2DInt::GetX2() const{
         return this->y;
     }
     //int Coords2DInt::GetX3(){
     //    return this->z;
     //}
-    int Coords2DInt::GetX(){
+    int Coords2DInt::GetX() const{
         return this->x;
     }
-    int Coords2DInt::GetY(){
+    int Coords2DInt::GetY() const{
         return this->y;
     }
     //int Coords2DInt::GetZ(){

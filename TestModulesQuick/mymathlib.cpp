@@ -2,6 +2,74 @@
 
 //MyMathLib::MyMathLib()
 
+//class Stats_double{
+//public:
+//    double mx, mn, meean, disp, MeanQuadrDev;
+    Stats_double::Stats_double(){
+       mx=0; mn=0; meean=0; disp=0; MeanQuadrDev=0; sum=0;
+    }
+
+    void Stats_double::CalcStats(double*x, int Q){
+        sum=0;
+        for(int i=1; i<=Q; i++){
+            if(i==1 || (i>1 && mx>x[i-1])){
+                mx=x[i-1];
+            }
+            if(i==1 || (i>1 && mn<x[i-1])){
+                mn=x[i-1];
+            }
+            sum+=x[i-1];
+        }
+    }
+
+    void Stats_double::CalcStats(int*x, int Q){
+
+    }
+
+//};
+//class Stats_float{
+//public:
+//    float mx, mn, meean, disp, MeanQuadrDev;
+    Stats_float::Stats_float(){
+       mx=0; mn=0; meean=0; disp=0; MeanQuadrDev=0; sum=0;
+    }
+    void Stats_float::CalcStats(float*x, int Q){
+        sum=0;
+        for(int i=1; i<=Q; i++){
+            if(i==1 || (i>1 && mx>x[i-1])){
+                mx=x[i-1];
+            }
+            if(i==1 || (i>1 && mn<x[i-1])){
+                mn=x[i-1];
+            }
+            sum+=x[i-1];
+        }
+    }
+    void Stats_float::CalcStats(int*x, int Q){
+
+    }
+//};
+//class Stats_int{
+//public:
+//    int mx, mn;
+    Stats_int::Stats_int(){
+       mx=0; mn=0; //meean=0; disp=0; MeanQuadrDev=0;
+       sum=0;
+    }
+    void Stats_int::CalcStats(int*x, int Q){
+        sum=0;
+        for(int i=1; i<=Q; i++){
+            if(i==1 || (i>1 && mx>x[i-1])){
+                mx=x[i-1];
+            }
+            if(i==1 || (i>1 && mn<x[i-1])){
+                mn=x[i-1];
+            }
+            sum+=x[i-1];
+        }
+    }
+//};
+
 double NaturalPower(double x, int pow){
     double y=1;
     if(pow>0){

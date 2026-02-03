@@ -190,7 +190,12 @@ release/main.o: ../TestModulesQuick/main.cpp ../../../../Qt/Qt5.7.0u1/5.7/mingw5
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qcontiguouscache.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qsharedpointer.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qshareddata.h \
-		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qsharedpointer_impl.h
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qsharedpointer_impl.h \
+		../TestModulesQuick/mymathlib.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qstring \
+		../TestModulesQuick/fluttermodels.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qfile.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qfiledevice.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release\main.o ..\TestModulesQuick\main.cpp
 
 release/mylib.o: ../TestModulesQuick/mylib.cpp ../TestModulesQuick/mylib.h \
@@ -323,7 +328,12 @@ release/tests1.o: ../TestModulesQuick/tests1.cpp ../TestModulesQuick/tests1.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qcontiguouscache.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qsharedpointer.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qshareddata.h \
-		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qsharedpointer_impl.h
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qsharedpointer_impl.h \
+		../TestModulesQuick/mymathlib.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qstring \
+		../TestModulesQuick/fluttermodels.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qfile.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qfiledevice.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release\tests1.o ..\TestModulesQuick\tests1.cpp
 
 release/arraylib1.o: ../TestModulesQuick/arraylib1.cpp ../TestModulesQuick/arraylib1.h \
@@ -361,9 +371,9 @@ release/arraylib1.o: ../TestModulesQuick/arraylib1.cpp ../TestModulesQuick/array
 
 release/fluttermodels.o: ../TestModulesQuick/fluttermodels.cpp ../TestModulesQuick/fluttermodels.h \
 		../TestModulesQuick/mymathlib.h \
-		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/QTextStream \
-		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qtextstream.h \
-		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qiodevice.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qstring \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qstring.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qchar.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qglobal.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qconfig.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qfeatures.h \
@@ -386,16 +396,17 @@ release/fluttermodels.o: ../TestModulesQuick/fluttermodels.cpp ../TestModulesQui
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qmutex.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qnumeric.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qversiontagging.h \
-		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qobject.h \
-		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qobjectdefs.h \
-		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qnamespace.h \
-		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qobjectdefs_impl.h \
-		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qstring.h \
-		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qchar.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qbytearray.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qrefcount.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qnamespace.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qarraydata.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qstringbuilder.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/QTextStream \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qtextstream.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qiodevice.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qobject.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qobjectdefs.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qobjectdefs_impl.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qlist.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qalgorithms.h \
 		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qiterator.h \
@@ -429,7 +440,37 @@ release/fluttermodels.o: ../TestModulesQuick/fluttermodels.cpp ../TestModulesQui
 		../TestModulesQuick/mylib.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release\fluttermodels.o ..\TestModulesQuick\fluttermodels.cpp
 
-release/mymathlib.o: ../TestModulesQuick/mymathlib.cpp ../TestModulesQuick/mymathlib.h
+release/mymathlib.o: ../TestModulesQuick/mymathlib.cpp ../TestModulesQuick/mymathlib.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qstring \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qstring.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qchar.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qglobal.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qconfig.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qfeatures.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qsystemdetection.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qprocessordetection.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qcompilerdetection.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qtypeinfo.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qtypetraits.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qisenum.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qsysinfo.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qlogging.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qflags.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qatomic.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qbasicatomic.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qatomic_bootstrap.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qgenericatomic.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qatomic_cxx11.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qatomic_msvc.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qglobalstatic.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qmutex.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qnumeric.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qversiontagging.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qbytearray.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qrefcount.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qnamespace.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qarraydata.h \
+		../../../../Qt/Qt5.7.0u1/5.7/mingw53_32/include/QtCore/qstringbuilder.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release\mymathlib.o ..\TestModulesQuick\mymathlib.cpp
 
 ####### Install

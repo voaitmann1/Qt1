@@ -14,11 +14,15 @@ SOURCES += main.cpp \
     tests1.cpp \
     arraylib1.cpp \
     fluttermodels.cpp \
-    mymathlib.cpp
+    mymathlib.cpp \
+    array1d_2D_size_elem.h.cpp \
+    arraylib2.cpp
 
 HEADERS += \
     mylib.h \
     tests1.h \
     arraylib1.h \
     fluttermodels.h \
-    mymathlib.h
+    mymathlib.h \
+    array1d_2D_size_elem.h \
+    arraylib2.h

@@ -34,6 +34,27 @@ const int MatrixTypeN_Default=MatrixTypeN_V2L;*/
 
 double NaturalPower(double x, int pow);//multypl;y definition iof NaturalPower
 
+class Stats_double{
+public:
+    double mx, mn, meean, disp, MeanQuadrDev, sum;
+    Stats_double();
+    void CalcStats(double*x, int Q);
+    void CalcStats(int*x, int Q);
+};
+class Stats_float{
+public:
+    float mx, mn, meean, disp, MeanQuadrDev, sum;
+    Stats_float();
+    void CalcStats(float*x, int Q);
+    void CalcStats(int*x, int Q);
+};
+class Stats_int{
+public:
+    int mx, mn, sum;
+    Stats_int();
+    void CalcStats(int*x, int Q);
+};
+
 class TItersPrecision{
 public:
     double precision;
